@@ -61,6 +61,16 @@
 <!-- container -->
 
 <property>
+  <name>mr3.metrics.publisher.enabled</name>
+  <value>true</value>
+</property>
+
+<property>
+  <name>mr3.container.soft.cache.capacity</name>
+  <value>16</value>
+</property>
+
+<property>
   <name>mr3.container.launch.cmd-opts</name>
   <value></value>
 </property>

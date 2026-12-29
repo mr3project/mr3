@@ -273,6 +273,11 @@
 </property>
 
 <property>
+  <name>hive.vectorized.reduce.shuffle.input.accumulate</name>
+  <value>true</value>
+</property>
+
+<property>
   <name>hive.vectorized.groupby.checkinterval</name>
   <value>4096</value>
 </property>
@@ -623,7 +628,7 @@
 
 <property>
   <name>hive.mr3.am.task.concurrent.run.threshold.percent</name>
-  <value>100</value>
+  <value>99.9</value>
 </property>
 
 <property>
@@ -650,18 +655,18 @@
 
 <property>
   <name>hive.mr3.config.remove.keys</name>
-  <value>hive.query.string,hive.mr3.config.remove.keys,hive.mr3.session.config.remove.prefixes,hive.mr3.dag.config.remove.prefixes,hive.conf.hidden.list</value>
+  <value>hive.query.string,hive.mr3.config.remove.keys,hive.mr3.session.config.remove.prefixes,hive.mr3.dag.config.remove.prefixes,hive.conf.hidden.list,hive.conf.restricted.list</value>
 </property>
 
 <property>
   <name>hive.mr3.dag.config.remove.prefixes</name>
-  <value>atlas.,datanucleus.,metastore.,hive.acid.,hive.compactor.,hive.druid.,hive.in.,hive.llap.daemon.,hive.metastore.,hive.query.results.,hive.repl.,hive.scheduled.,hive.security.,hive.server2.,hive.test,hive.zookeeper.,ipc.,javax.jdo.</value>
+  <value>datanucleus.,metastore.,hive.acid.,hive.compactor.,hive.druid.,hive.in.,hive.llap.daemon.,hive.metastore.,hive.query.results.,hive.repl.,hive.scheduled.,hive.security.,hive.server2.,hive.test,hive.zookeeper.,ipc.,javax.jdo.</value>
 </property>
 
 <property>
   <name>hive.mr3.session.config.remove.prefixes</name>
   <value></value>
-  <value>atlas.,datanucleus.,metastore.,hive.,javax.jdo.</value>
+  <value>datanucleus.,metastore.,hive.,javax.jdo.</value>
 </property>
 
 <!-- Iceberg -->

@@ -55,7 +55,7 @@ function run_worker {
 
     JAVA_OPTS="\
 -Xmx${PROCESS_CONTAINER_WORKER_MEMORY_XMX}m \
--Xms${PROCESS_CONTAINER_WORKER_MEMORY_XMS}m \
+-Xms${PROCESS_CONTAINER_WORKER_MEMORY_XMS}m -XX:SoftRefLRUPolicyMSPerMB=25 \
 -Dlog4j.configurationFile=mr3-container-log4j2.properties \
 -Dyarn.app.container.log.dir=$OUT \
 $JAVA_OPTS"

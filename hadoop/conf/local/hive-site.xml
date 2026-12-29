@@ -400,7 +400,7 @@
 
 <property>
   <name>hive.mr3.aux.jars</name>
-  <value>hive-llap-common-4.2.0.jar,hive-llap-server-4.2.0.jar,hive-llap-tez-4.2.0.jar,hive-iceberg-handler-4.2.0.jar,log4j-1.2-api-2.24.3.jar,orc-core-2.1.2.jar,orc-format-1.1.0.jar,orc-shims-2.1.2.jar,orc-tools-2.1.2.jar</value>
+  <value>hive-llap-common-4.2.0.jar,hive-llap-server-4.2.0.jar,hive-llap-tez-4.2.0.jar,hive-iceberg-handler-4.2.0.jar,log4j-1.2-api-2.24.3.jar</value>
 </property>
 
 <property>
@@ -467,7 +467,7 @@
 
 <property>
   <name>hive.mr3.config.remove.keys</name>
-  <value>hive.query.string,hive.mr3.config.remove.keys,hive.mr3.session.config.remove.prefixes,hive.mr3.dag.config.remove.prefixes,hive.conf.hidden.list</value>
+  <value>hive.query.string,hive.mr3.config.remove.keys,hive.mr3.session.config.remove.prefixes,hive.mr3.dag.config.remove.prefixes,hive.conf.hidden.list,hive.conf.restricted.list</value>
 </property>
 
 <property>
@@ -477,8 +477,7 @@
 
 <property>
   <name>hive.mr3.session.config.remove.prefixes</name>
-  <value></value>
-  <value>atlas.,datanucleus.,metastore.,hive.,javax.jdo.</value>
+  <value>datanucleus.,metastore.,hive.,javax.jdo.</value>
 </property>
 
 <!-- Iceberg -->
