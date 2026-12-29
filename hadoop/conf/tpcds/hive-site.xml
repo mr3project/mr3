@@ -669,8 +669,27 @@
 </property>
 
 <property>
+  <name>hive.iceberg.stats.source</name>
+  <value>iceberg</value>
+</property>
+
+<property>
+  <name>iceberg.hive.keep.stats</name>
+  <value>true</value>
+</property>
+
+<property>
+  <name>hive.stats.max.num.stats</name>
+  <value>1000000000</value>
+  <description>
+    Workaround for HIVE-29371. For partitioned Iceberg tables,
+    column statistics should be written in a single batch.
+  </description>
+</property>
+
+<property>
   <name>iceberg.mr.split.size</name>
-  <value>16777216</value>
+  <value>134217728</value>
 </property>
 
 <property>
