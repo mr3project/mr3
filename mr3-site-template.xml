@@ -1729,6 +1729,15 @@
 </property>
 
 <property>
+  <name>mr3.k8s.master.pod.annotation.sample.property.key</name>
+  <value>sample.property.value</value>
+  <description>
+    Annotation for DAGAppMaster Pod. Replace sample.property.key and sample.property.value
+    with the annotation key and value. Use one property per annotation.
+  </description>
+</property>
+
+<property>
   <name>mr3.k8s.master.pod.cpu.limit.multiplier</name>
   <value>1.0</value>
   <description>
@@ -1804,6 +1813,15 @@
     Comma-separated list of node affinity specifications for ContainerWorker Pods.
     The format of each entry is [key]:[operator]:[value#1]:...:[value#N] (e.g., `key1:In:value1:value2:value3').
     Internally MR3 uses requiredDuringSchedulingIgnoredDuringExecution.
+  </description>
+</property>
+
+<property>
+  <name>mr3.k8s.worker.pod.annotation.sample.property.key</name>
+  <value>sample.property.value</value>
+  <description>
+    Annotation for ContainerWorker Pods. Replace sample.property.key and sample.property.value
+    with the annotation key and value. Use one property per annotation.
   </description>
 </property>
 

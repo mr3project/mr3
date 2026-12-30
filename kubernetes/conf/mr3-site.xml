@@ -277,6 +277,13 @@
   <value>hivemr3_app=hiveserver2</value>
 </property>
 
+<!--
+<property>
+  <name>mr3.k8s.master.pod.annotation.sample.property.key</name>
+  <value>sample.property.value</value>
+</property>
+ -->
+
 <property>
   <name>mr3.k8s.pod.worker.node.selector</name>
   <value></value>
@@ -286,6 +293,13 @@
   <name>mr3.k8s.pod.worker.toleration.specs</name>
   <value></value>
 </property>
+
+<!--
+<property>
+  <name>mr3.k8s.worker.pod.annotation.sample.property.key</name>
+  <value>sample.property.value</value>
+</property>
+ -->
 
 <property>
   <name>mr3.k8s.pod.image.pull.policy</name>
