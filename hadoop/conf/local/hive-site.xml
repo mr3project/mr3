@@ -33,6 +33,11 @@
 </property>
 
 <property>
+  <name>hive.metastore.warehouse.external.dir</name>
+  <value>${hive.warehouse.dir}</value>
+</property>
+
+<property>
   <name>hive.exec.scratchdir</name>
   <value>${hive.scratch.dir}</value>
 </property>
@@ -40,6 +45,11 @@
 <property>
   <name>hive.use.scratchdir.for.staging</name>
   <value>false</value>
+</property>
+
+<property>
+  <name>hive.query.results.cache.enabled</name>
+  <value>true</value>
 </property>
 
 <property>
@@ -59,7 +69,7 @@
 
 <property>
   <name>hive.server2.logging.operation.log.location</name>
-  <value>${hive.base.out.dir}/operation_logs</value>
+  <value>${hive.exec.scratchdir}/operation_logs</value>
 </property>
 
 <!-- Hive -->
@@ -75,6 +85,11 @@
 </property>
 
 <property>
+  <name>hive.compactor.cleaner.on</name>
+  <value>false</value>
+</property>
+
+<property>
   <name>hive.compactor.initiator.on</name>
   <value>false</value>
 </property>
@@ -82,6 +97,14 @@
 <property>
   <name>hive.compactor.worker.threads</name>
   <value>1</value>
+</property>
+
+<property>
+  <name>hive.disable.unsafe.external.table.operations</name>
+  <value>false</value>
+  <description>
+    Hive 4 treats unmanaged tables as external.
+  </description>
 </property>
 
 <property>
@@ -130,6 +153,12 @@
 </property>
 
 <property>
+  <name>hive.exec.reducers.max</name>
+  <value>1009</value>
+  <description>For running multiple queries concurrently, set to a smaller value (e.g., 509).</description>
+</property>
+
+<property>
   <name>hive.fetch.task.conversion.threshold</name>
   <value>1073741824</value>
 </property>
@@ -145,6 +174,11 @@
 </property>
 
 <property>
+  <name>hive.log.every.n.records</name>
+  <value>1000000</value>
+</property>
+
+<property>
   <name>hive.mapjoin.bucket.cache.size</name>
   <value>10000</value>
 </property>
@@ -152,6 +186,12 @@
 <property>
   <name>hive.merge.nway.joins</name>
   <value>true</value>
+</property>
+
+<!-- set to true in order to avoid generating too many small files -->
+<property>
+  <name>hive.merge.tezfiles</name>
+  <value>false</value>
 </property>
 
 <property>
@@ -175,6 +215,16 @@
 </property>
 
 <property>
+  <name>hive.metastore.server.max.threads</name>
+  <value>100000</value>
+</property>
+
+<property>
+  <name>metastore.stats.fetch.bitvector</name>
+  <value>true</value>
+</property>
+
+<property>
   <name>hive.optimize.bucketmapjoin</name>
   <value>true</value>
 </property>
@@ -195,13 +245,28 @@
 </property>
 
 <property>
-  <name>hive.orc.compute.splits.num.threads</name>
-  <value>10</value>
+  <name>hive.orc.cache.stripe.details.mem.size</name>
+  <value>1024Mb</value>
+</property>
+
+<property>
+  <name>hive.metastore.fshandler.threads</name>
+  <value>36</value>
+</property>
+
+<property>
+  <name>hive.compute.splits.num.threads</name>
+  <value>20</value>
 </property>
 
 <property>
   <name>hive.orc.splits.include.file.footer</name>
   <value>false</value>
+</property>
+
+<property>
+  <name>hive.query.reexecution.stats.persist.scope</name>
+  <value>query</value>
 </property>
 
 <property>
@@ -240,6 +305,11 @@
 </property>
 
 <property>
+  <name>hive.vectorized.reduce.shuffle.input.accumulate</name>
+  <value>true</value>
+</property>
+
+<property>
   <name>hive.vectorized.groupby.checkinterval</name>
   <value>4096</value>
 </property>
@@ -247,6 +317,9 @@
 <property>
   <name>hive.vectorized.adaptor.usage.mode</name>
   <value>all</value>
+  <description>
+    Set to chosen for stability or to avoid vectorizing UDFs that do not have native vectorized versions available. Cf. HIVE-21935
+  </description>
 </property>
 
 <!-- Correctness -->
@@ -314,7 +387,22 @@
 
 <property>
   <name>javax.jdo.option.ConnectionURL</name>
-  <value>jdbc:derby:;databaseName=${hive.local.data}/metastore5/${hive.database.name};create=true</value>                                  
+  <value>jdbc:derby:;databaseName=${hive.local.data}/metastore5/${hive.database.name};create=true</value>
+</property>
+
+<property>
+  <name>hive.metastore.kerberos.keytab.file</name>
+  <value>${hive.metastore.keytab.file}</value>
+</property>
+
+<property>
+  <name>hive.metastore.kerberos.principal</name>
+  <value>${hive.metastore.principal}</value>
+</property>
+
+<property>
+  <name>hive.metastore.sasl.enabled</name>
+  <value>${hive.secure.mode}</value>
 </property>
 
 <property>
@@ -367,8 +455,34 @@
 </property>
 
 <property>
+  <name>hive.llap.io.memory.size</name>
+  <value>72Gb</value>
+</property>
+
+<property>
+  <name>hive.mr3.llap.headroom.mb</name>
+  <value>0</value>
+</property>
+
+<property>
+  <name>hive.llap.io.threadpool.size</name>
+  <value>18</value>
+  <description> 
+    hive.llap.io.threadpool.size must be >= # of TaskAttempts running in a ContainerWorker (and hive.llap.daemon.num.executors).
+  </description>
+</property>
+    
+<property>
   <name>hive.llap.daemon.num.executors</name>
   <value>10</value>
+  <description> 
+    Used as an estimate number of Reducers in LlapDecider when no ContainerWorkers are running
+  </description>
+</property>
+
+<property>
+  <name>hive.llap.client.consistent.splits</name>
+  <value>true</value>
 </property>
 
 <property>
@@ -399,8 +513,20 @@
 </property>
 
 <property>
+  <name>hive.resource.use.hdfs.location</name>
+  <value>true</value>
+  <description>
+    Can be set to false if no additional resources are added (other than hive.mr3.aux.jars) and no MR3-compaction is used
+  </description>
+</property>
+    
+<property>
   <name>hive.mr3.aux.jars</name>
   <value>hive-llap-common-4.2.0.jar,hive-llap-server-4.2.0.jar,hive-llap-tez-4.2.0.jar,hive-iceberg-handler-4.2.0.jar,log4j-1.2-api-2.24.3.jar</value>
+  <description>
+    Include Iceberg jar, even if mr3.am.permit.custom.user.class is set to true,
+    because IcebergInputFormat may use URLClassLoader.
+  </description>
 </property>
 
 <property>
@@ -456,11 +582,29 @@
 <property>
   <name>hive.mr3.bucket.mapjoin.estimate.num.nodes</name>
   <value>-1</value>
+  <description>
+    Set to -1 in order to ask MR3 to get the number of Nodes at runtime
+  </description>
 </property>
 
 <property>
   <name>hive.tez.llap.min.reducer.per.executor</name>
   <value>1.0f</value>
+</property>
+
+<property>
+  <name>hive.mr3.am.task.concurrent.run.threshold.percent</name>
+  <value>99.9</value>
+</property>
+
+<property>
+  <name>hive.mr3.compaction.using.mr3</name>
+  <value>true</value>
+</property>
+
+<property>
+  <name>hive.distcp.privileged.doAs</name>
+  <value>hive</value>
 </property>
 
 <!-- Clean JobConf to be passed to Tez -->
@@ -470,6 +614,7 @@
   <value>hive.query.string,hive.mr3.config.remove.keys,hive.mr3.session.config.remove.prefixes,hive.mr3.dag.config.remove.prefixes,hive.conf.hidden.list,hive.conf.restricted.list</value>
 </property>
 
+<!-- When using Kerberos on Hadoop, remove "yarn." to get Master Kerberos principal -->
 <property>
   <name>hive.mr3.dag.config.remove.prefixes</name>
   <value>datanucleus.,metastore.,hive.acid.,hive.compactor.,hive.druid.,hive.in.,hive.llap.daemon.,hive.metastore.,hive.query.results.,hive.repl.,hive.scheduled.,hive.security.,hive.server2.,hive.test,hive.zookeeper.,javax.jdo.</value>
@@ -534,6 +679,58 @@
 <property>
   <name>iceberg.mr.split.size</name>
   <value>134217728</value>
+</property>
+
+<property>
+  <name>hive.compactor.worker.iceberg.threads</name>
+  <value>0</value>
+</property>
+
+<!-- MR3-UI -->
+
+<property>
+  <name>hive.mr3.ui.create.server</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>hive.mr3.ui.include.operator.extra</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>hive.mr3.ui.query.result.max.rows</name>
+  <value>100</value>
+</property>
+
+<property>
+  <name>hive.mr3.ui.acl.enabled</name>
+  <value>true</value>
+</property>
+
+<property>
+  <name>hive.mr3.ui.view-acls</name>
+  <value>hive,anonymous</value>
+</property>
+
+<property>
+  <name>hive.mr3.ui.timeline.store.type</name>
+  <value>leveldb</value>
+</property>
+
+<property>
+  <name>hive.mr3.ui.timeline.leveldb.path</name>
+  <value>/tmp/mr3-timeline/</value>
+</property>
+
+<property>
+  <name>hive.mr3.ui.metrics.store.type</name>
+  <value>leveldb</value>
+</property>
+
+<property>
+  <name>hive.mr3.ui.metrics.leveldb.path</name>
+  <value>/tmp/mr3-metrics/</value>
 </property>
 
 </configuration>

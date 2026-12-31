@@ -22,15 +22,15 @@
 
 # Set JAVA_HOME if not set yet
 #
-#export JAVA_HOME=/usr/lib/java17/
+#export JAVA_HOME=/usr/lib/java21/
 #export PATH=$JAVA_HOME/bin:$PATH
 
-# In order to start Metastore and HiveServer2 with Java 17,
+# In order to start Metastore and HiveServer2 with Java 21,
 # update JAVA_HOME in hadoop-env.sh (such as /etc/hadoop/conf/hadoop-env.sh)
 
 # JAVA_HOME for executing MR3 DAGAppMaster and ContainerWorkers
 # Used to update mr3.am.launch.env and mr3.container.launch.env in mr3-site.xml
-MR3_JAVA_HOME=/usr/lib/java17/
+MR3_JAVA_HOME=/usr/lib/java21/
 
 #
 # Step 2. Local directories for Hadoop

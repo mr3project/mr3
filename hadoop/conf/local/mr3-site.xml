@@ -1,7 +1,5 @@
 <configuration>
 
-<!-- fs.defaultFS is set by HADOOP_HOME_LOCAL in env.sh -->
-
 <property>
   <name>mr3.master.mode</name>
   <value>local-thread</value>
@@ -18,6 +16,11 @@
 </property>
 
 <property>
+  <name>mr3.am.resource.cpu.cores</name>
+  <value>1</value>
+</property>
+
+<property>
   <name>mr3.am.local.resourcescheduler.max.memory.mb</name>
   <value>30720</value>
 </property>
@@ -25,6 +28,21 @@
 <property>
   <name>mr3.am.local.resourcescheduler.max.cpu.cores</name>
   <value>128</value>
+</property>
+
+<property>
+  <name>mr3.cluster.use.hadoop-libs</name>
+  <value>${tez.use.minimal}</value>
+</property>
+
+<property>
+  <name>mr3.lib.uris</name>
+  <value>${liburis}</value>
+</property>
+
+<property>
+  <name>mr3.aux.uris</name>
+  <value>${auxuris}</value>
 </property>
 
 <property>
@@ -39,12 +57,23 @@
 
 <property>
   <name>mr3.am.launch.env</name>
-  <value>LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HADOOP_HOME/lib/native/,JAVA_HOME=${javahome}</value>
+  <value>LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HADOOP_HOME/lib/native/</value>
 </property>
+
+<!--
+  Set automatically by Hive or mr3-setup.sh:
+    mr3.am.staging-dir
+    mr3.am.local.log-dir
+  -->
 
 <property>
   <name>mr3.am.local.working-dir</name>
   <value>/tmp/${user.name}/working-dir</value>
+</property>
+
+<property>
+  <name>mr3.am.log.level</name>
+  <value>INFO</value>
 </property>
 
 <property>
@@ -53,13 +82,43 @@
 </property>
 
 <property>
+  <name>mr3.am.task.retry.on.fatal.error</name>
+  <value>true</value>
+</property>
+
+<property>
+  <name>mr3.am.task.no.retry.errors</name>
+  <value>MapJoinMemoryExhaustionError</value>
+</property>
+
+<property>
   <name>mr3.am.permit.custom.user.class</name>
   <value>true</value>
 </property>
 
 <property>
+  <name>mr3.am.resourcescheduler.max.requests.per.taskscheduler</name>
+  <value>20</value>
+</property>
+
+<property>
   <name>mr3.container.resourcescheduler.type</name>
   <value>local</value>
+</property>
+
+<property>
+  <name>mr3.ui.create.timeline.publisher</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.metrics.publisher.enabled</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.container.soft.cache.capacity</name>
+  <value>18</value>
 </property>
 
 <property>
@@ -69,6 +128,54 @@
 
 <property>
   <name>mr3.container.stop.cross.dag.reuse</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.container.idle.timeout.ms</name>
+  <value>3600000</value>
+</property>
+
+<!-- set to a higher value in a large cluster -->
+<property>
+  <name>mr3.container.busy.wait.interval.ms</name>
+  <value>25</value>
+</property>
+
+<property>
+  <name>mr3.am.task.concurrent.run.enable.root.vertex</name>
+  <value>true</value>
+</property>
+
+<!-- DAG/Task scheduling -->
+
+<property>
+  <name>mr3.dag.queue.scheme</name>
+  <value>common</value>
+</property>
+
+<property>
+  <name>mr3.dag.priority.scheme</name>
+  <value>fifo</value>
+</property>
+
+<property>
+  <name>mr3.vertex.priority.scheme</name>
+  <value>postorder</value>
+</property>
+
+<property>
+  <name>mr3.taskattempt.queue.wait.per.vertex.cache</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.dag.taskattempt.queue.match.host.first</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.dag.taskattempt.queue.use.hint.rack</name>
   <value>false</value>
 </property>
 
@@ -86,12 +193,12 @@
 
 <property>
   <name>mr3.app.history.logging.enabled</name>
-  <value>true</value>
+  <value>false</value>
 </property>
 
 <property>
   <name>mr3.dag.history.logging.enabled</name>
-  <value>true</value>
+  <value>false</value>
 </property>
 
 <property>

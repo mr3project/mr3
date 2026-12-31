@@ -1,6 +1,16 @@
 <configuration>
 
 <property>
+  <name>mr3.am.worker.mode</name>
+  <value>process</value>
+</property>
+
+<property>
+  <name>mr3.am.resource.memory.mb</name>
+  <value>${mr3.am.heapsize}</value>
+</property>
+
+<property>
   <name>mr3.lib.uris</name>
   <value></value>
 </property>
@@ -19,6 +29,16 @@
 <property>
   <name>mr3.am.launch.cmd-opts</name>
   <value>-XX:+AlwaysPreTouch -Xss512k -XX:+UseG1GC -XX:+UseNUMA -XX:InitiatingHeapOccupancyPercent=40 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=200 -XX:MetaspaceSize=1024m -Djava.net.preferIPv4Stack=true --add-opens java.base/java.lang=ALL-UNNAMED --add-opens java.base/java.net=ALL-UNNAMED --add-opens java.base/java.util=ALL-UNNAMED --add-opens java.base/java.time=ALL-UNNAMED --add-opens java.base/java.io=ALL-UNNAMED --add-opens java.base/java.util.concurrent=ALL-UNNAMED --add-opens java.base/java.util.concurrent.atomic=ALL-UNNAMED --add-opens java.base/java.util.regex=ALL-UNNAMED --add-opens java.base/java.util.zip=ALL-UNNAMED --add-opens java.base/java.util.stream=ALL-UNNAMED --add-opens java.base/java.util.jar=ALL-UNNAMED --add-opens java.base/java.util.function=ALL-UNNAMED --add-opens java.logging/java.util.logging=ALL-UNNAMED --add-opens java.base/java.nio=ALL-UNNAMED --add-opens java.base/java.lang.reflect=ALL-UNNAMED --add-opens java.base/java.lang.ref=ALL-UNNAMED --add-opens java.base/java.nio.charset=ALL-UNNAMED --add-opens java.base/java.text=ALL-UNNAMED --add-opens java.base/java.util.concurrent.locks=ALL-UNNAMED --add-opens java.base/sun.util.calendar=ALL-UNNAMED -Dhadoop.metrics.log.level=WARN -Dlog4j.configurationFile=mr3-container-log4j2.properties -Djavax.net.ssl.trustStore=${base.key.dir}/hivemr3-ssl-certificate.jks -Djavax.net.ssl.trustStoreType=jks</value>
+</property>
+
+<property>
+  <name>mr3.am.launch.env</name>
+  <value>LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HADOOP_HOME/lib/native/,HADOOP_CREDSTORE_PASSWORD,AWS_ACCESS_KEY_ID,AWS_SECRET_ACCESS_KEY,AWS_REGION</value>
+</property>
+
+<property>
+  <name>mr3.am.local.working-dir</name>
+  <value>${base.out.dir}/am-local-working-dir</value>
 </property>
 
 <property>
@@ -58,20 +78,35 @@
   <value>1000</value>
 </property>
 
+<property>
+  <name>mr3.container.resourcescheduler.type</name>
+  <value>process</value>
+</property>
+
 <!-- container -->
 
 <property>
+  <name>mr3.ui.create.timeline.publisher</name>
+  <value>false</value>
+</property>
+
+<property>
   <name>mr3.metrics.publisher.enabled</name>
-  <value>true</value>
+  <value>false</value>
 </property>
 
 <property>
   <name>mr3.container.soft.cache.capacity</name>
-  <value>16</value>
+  <value>18</value>
 </property>
 
 <property>
   <name>mr3.container.launch.cmd-opts</name>
+  <value></value>
+</property>
+
+<property>
+  <name>mr3.container.launch.env</name>
   <value></value>
 </property>
 
@@ -99,43 +134,8 @@
 <!-- mr3.master.mode is set in mr3-setup.sh --> 
 
 <property>
-  <name>mr3.am.acls.enabled</name>
-  <value>false</value>
-</property>
-
-<property>
-  <name>mr3.am.resource.memory.mb</name>
-  <value>${mr3.am.heapsize}</value>
-</property>
-
-<property>
-  <name>mr3.am.worker.mode</name>
-  <value>process</value>
-</property>
-
-<property>
-  <name>mr3.container.resourcescheduler.type</name>
-  <value>process</value>
-</property>
-
-<property>
-  <name>mr3.am.launch.env</name>
-  <value>LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$HADOOP_HOME/lib/native/,HADOOP_CREDSTORE_PASSWORD,AWS_ACCESS_KEY_ID,AWS_SECRET_ACCESS_KEY,AWS_REGION</value>
-</property>
-
-<property>
-  <name>mr3.container.launch.env</name>
-  <value></value>
-</property>
-
-<property>
   <name>mr3.am.delete.local.working-dir</name>
   <value>false</value>
-</property>
-
-<property>
-  <name>mr3.am.local.working-dir</name>
-  <value>${base.out.dir}/am-local-working-dir</value>
 </property>
 
 <property>
@@ -176,11 +176,48 @@
   </description>
 </property>
 
+<!-- DAG/Task scheduling -->
+
+<property>
+  <name>mr3.dag.queue.scheme</name>
+  <value>common</value>
+</property>
+
+<property>
+  <name>mr3.dag.priority.scheme</name>
+  <value>fifo</value>
+</property>
+
+<property>
+  <name>mr3.vertex.priority.scheme</name>
+  <value>postorder</value>
+</property>
+
+<property>
+  <name>mr3.taskattempt.queue.wait.per.vertex.cache</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.dag.taskattempt.queue.match.host.first</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.dag.taskattempt.queue.use.hint.rack</name>
+  <value>false</value>
+</property>
+
 <!-- MR3-UI -->
 
 <property>
   <name>mr3.container.use.framework.counters</name>
   <value>true</value>
+</property>
+
+<property>
+  <name>mr3.am.acls.enabled</name>
+  <value>false</value>
 </property>
 
 <property>

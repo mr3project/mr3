@@ -97,13 +97,18 @@
 </property>
 
 <property>
+  <name>mr3.ui.create.timeline.publisher</name>
+  <value>false</value>
+</property>
+
+<property>
   <name>mr3.metrics.publisher.enabled</name>
-  <value>true</value>
+  <value>false</value>
 </property>
 
 <property>
   <name>mr3.container.soft.cache.capacity</name>
-  <value>16</value>
+  <value>18</value>
 </property>
 
 <property>
@@ -135,6 +140,38 @@
 <property>
   <name>mr3.am.task.concurrent.run.enable.root.vertex</name>
   <value>true</value>
+</property>
+
+<!-- DAG/Task scheduling -->
+
+<property>
+  <name>mr3.dag.queue.scheme</name>
+  <value>common</value>
+</property>
+
+<property>
+  <name>mr3.dag.priority.scheme</name>
+  <value>fifo</value>
+</property>
+
+<property>
+  <name>mr3.vertex.priority.scheme</name>
+  <value>postorder</value>
+</property>
+
+<property>
+  <name>mr3.taskattempt.queue.wait.per.vertex.cache</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.dag.taskattempt.queue.match.host.first</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.dag.taskattempt.queue.use.hint.rack</name>
+  <value>false</value>
 </property>
 
 <!-- MR3-UI -->

@@ -58,12 +58,12 @@
 
 <property>
   <name>tez.shuffle-vertex-manager.auto-parallel.max.reduction.percentage</name>
-  <value>50</value>
+  <value>25</value>
 </property>
 
 <property>
   <name>tez.shuffle-vertex-manager.use-stats-auto-parallelism</name>
-  <value>false</value>
+  <value>true</value>
 </property>
 
 <!-- CartesianProductVertexManager -->
@@ -175,15 +175,6 @@
 <property>
   <name>tez.runtime.shuffle.fetch.max.task.output.at.once</name>
   <value>20</value>
-</property>
-
-<!-- max # of host + port combinations to cache
-     set to 'desired # of hosts' * hive.mr3.use.daemon.shufflehandler
-     should be set to prevent memory-leak in public clouds with autoscaling
-  -->
-<property>
-  <name>tez.runtime.shuffle.max.input.hostports</name>
-  <value>10000</value>
 </property>
 
 <!-- Secure Shuffle -->
@@ -307,7 +298,7 @@
 
 <property>
   <name>tez.runtime.free.memory.factor.for.fetched.input</name>
-  <value>1.0</value>
+  <value>2.0</value>
 </property>
 
 <property>
@@ -318,16 +309,6 @@
 <property>
   <name>tez.runtime.shuffle.unordered.fetch.buffer.bytes</name>
   <value>67108864</value>
-</property>
-
-<property>
-  <name>tez.runtime.shuffle.unordered.fetch.inflight.divisor</name>
-  <value>2</value>
-</property>
-
-<property>
-  <name>tez.runtime.shuffle.unordered.fetch.buffer.duration.ms</name>
-  <value>200</value>
 </property>
 
 <property>
@@ -342,7 +323,17 @@
 
 <property>
   <name>tez.runtime.free.memory.writer.cleaner.interval.millis</name>
-  <value>1000</value>
+  <value>-1</value>
+</property>
+
+<property>
+  <name>tez.runtime.pipelined.sorter.use.soft.reference</name>
+  <value>true</value>
+</property>
+
+<property>
+  <name>tez.runtime.unordered.writer.use.soft.reference</name>
+  <value>true</value>
 </property>
 
 <property>

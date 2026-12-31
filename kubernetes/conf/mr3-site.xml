@@ -1,6 +1,21 @@
 <configuration>
 
 <property>
+  <name>mr3.am.worker.mode</name>
+  <value>kubernetes</value>
+</property>
+
+<property>
+  <name>mr3.am.resource.memory.mb</name>
+  <value>16384</value>
+</property>
+
+<property>
+  <name>mr3.am.resource.cpu.cores</name>
+  <value>4</value>
+</property>
+
+<property>
   <name>mr3.lib.uris</name>
   <value></value>
 </property>
@@ -20,6 +35,17 @@
 <property>
   <name>mr3.am.launch.cmd-opts</name>
   <value>-XX:+AlwaysPreTouch -Xss512k -XX:+UseG1GC -XX:+UseNUMA -XX:InitiatingHeapOccupancyPercent=40 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=200 -XX:MetaspaceSize=1024m -Djava.net.preferIPv4Stack=true -Dhadoop.metrics.log.level=WARN -Dlog4j.configurationFile=k8s-mr3-container-log4j2.properties -Djavax.net.ssl.trustStore=/opt/mr3-run/key/hivemr3-ssl-certificate.jks -Djavax.net.ssl.trustStoreType=jks</value>
+</property>
+
+<!-- AWS_REGION for running on AWS EKS -->
+<property>
+  <name>mr3.am.launch.env</name>
+  <value>LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/mr3-run/hadoop/apache-hadoop/lib/native,HADOOP_CREDSTORE_PASSWORD,AWS_ACCESS_KEY_ID,AWS_SECRET_ACCESS_KEY,AWS_REGION</value>
+</property>
+
+<property>
+  <name>mr3.am.local.working-dir</name>
+  <value>/opt/mr3-run/am-local-dir/am-local-working-dir</value>
 </property>
 
 <property>
@@ -59,22 +85,39 @@
   <value>1000</value>
 </property>
 
+<property>
+  <name>mr3.container.resourcescheduler.type</name>
+  <value>kubernetes</value>
+</property>
+
 <!-- container -->
+
+<property>
+  <name>mr3.ui.create.timeline.publisher</name>
+  <value>false</value>
+</property>
 
 <!-- add-opens java.base/java.lang=ALL-UNNAMED is added by run-worker.sh -->
 <property>
   <name>mr3.metrics.publisher.enabled</name>
-  <value>true</value>
+  <value>false</value>
 </property>
 
 <property>
   <name>mr3.container.soft.cache.capacity</name>
-  <value>16</value>
+  <value>18</value>
 </property>
 
 <property>
   <name>mr3.container.launch.cmd-opts</name>
   <value>-XX:SoftRefLRUPolicyMSPerMB=25 -XX:+AlwaysPreTouch -Xss512k -XX:+UseG1GC -XX:+UseNUMA -XX:InitiatingHeapOccupancyPercent=40 -XX:G1ReservePercent=20 -XX:MaxGCPauseMillis=200 -XX:MetaspaceSize=1024m -Djava.net.preferIPv4Stack=true -Dlog4j.configurationFile=k8s-mr3-container-log4j2.properties -Djavax.net.ssl.trustStore=/opt/mr3-run/key/hivemr3-ssl-certificate.jks -Djavax.net.ssl.trustStoreType=jks</value>
+</property>
+
+<!-- $LD_LIBRARY_PATH is automatically expanded to the current value inside DAGAppMaster (from mr3.am.launch.env), so do not include it -->
+<!-- AWS_REGION for running on AWS EKS -->
+<property>
+  <name>mr3.container.launch.env</name>
+  <value>LD_LIBRARY_PATH=/opt/mr3-run/hadoop/apache-hadoop/lib/native,HADOOP_CREDSTORE_PASSWORD,AWS_ACCESS_KEY_ID,AWS_SECRET_ACCESS_KEY,AWS_REGION</value>
 </property>
 
 <property>
@@ -103,21 +146,6 @@
 <!-- mr3.master.mode is set in mr3-setup.sh --> 
 
 <property>
-  <name>mr3.am.acls.enabled</name>
-  <value>false</value>
-</property>
-
-<property>
-  <name>mr3.am.resource.memory.mb</name>
-  <value>16384</value>
-</property>
-
-<property>
-  <name>mr3.am.resource.cpu.cores</name>
-  <value>4</value>
-</property>
-
-<property>
   <name>mr3.am.local.resourcescheduler.max.memory.mb</name>
   <value>8192</value>
 </property>
@@ -128,36 +156,8 @@
 </property>
 
 <property>
-  <name>mr3.am.worker.mode</name>
-  <value>kubernetes</value>
-</property>
-
-<property>
-  <name>mr3.container.resourcescheduler.type</name>
-  <value>kubernetes</value>
-</property>
-
-<!-- AWS_REGION for running on AWS EKS -->
-<property>
-  <name>mr3.am.launch.env</name>
-  <value>LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/opt/mr3-run/hadoop/apache-hadoop/lib/native,HADOOP_CREDSTORE_PASSWORD,AWS_ACCESS_KEY_ID,AWS_SECRET_ACCESS_KEY,AWS_REGION</value>
-</property>
-
-<!-- $LD_LIBRARY_PATH is automatically expanded to the current value inside DAGAppMaster (from mr3.am.launch.env), so do not include it -->
-<!-- AWS_REGION for running on AWS EKS -->
-<property>
-  <name>mr3.container.launch.env</name>
-  <value>LD_LIBRARY_PATH=/opt/mr3-run/hadoop/apache-hadoop/lib/native,HADOOP_CREDSTORE_PASSWORD,AWS_ACCESS_KEY_ID,AWS_SECRET_ACCESS_KEY,AWS_REGION</value>
-</property>
-
-<property>
   <name>mr3.am.delete.local.working-dir</name>
   <value>false</value>
-</property>
-
-<property>
-  <name>mr3.am.local.working-dir</name>
-  <value>/opt/mr3-run/am-local-dir/am-local-working-dir</value>
 </property>
 
 <property>
@@ -420,11 +420,6 @@
 </property>
 
 <property>
-  <name>mr3.check.memory.usage.event.interval.secs</name>
-  <value>1</value>
-</property>
-
-<property>
   <name>mr3.auto.scale.out.grace.period.secs</name>
   <value>300</value>
 </property>
@@ -492,11 +487,48 @@
   <value>busybox</value>
 </property>
 
+<!-- DAG/Task scheduling -->
+
+<property>
+  <name>mr3.dag.queue.scheme</name>
+  <value>common</value>
+</property>
+
+<property>
+  <name>mr3.dag.priority.scheme</name>
+  <value>fifo</value>
+</property>
+
+<property>
+  <name>mr3.vertex.priority.scheme</name>
+  <value>postorder</value>
+</property>
+
+<property>
+  <name>mr3.taskattempt.queue.wait.per.vertex.cache</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.dag.taskattempt.queue.match.host.first</name>
+  <value>false</value>
+</property>
+
+<property>
+  <name>mr3.dag.taskattempt.queue.use.hint.rack</name>
+  <value>false</value>
+</property>
+
 <!-- MR3-UI -->
 
 <property>
   <name>mr3.container.use.framework.counters</name>
   <value>true</value>
+</property>
+
+<property>
+  <name>mr3.am.acls.enabled</name>
+  <value>false</value>
 </property>
 
 <property>
@@ -517,6 +549,11 @@
 <property>
   <name>mr3.task.history.logging.enabled</name>
   <value>false</value>
+</property>
+
+<property>
+  <name>mr3.check.memory.usage.event.interval.secs</name>
+  <value>1</value>
 </property>
 
 <!-- Prometheus -->
